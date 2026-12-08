@@ -1,0 +1,7 @@
+# Local legacy single-file drafts (kept out of the repo)
+_legacy/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
