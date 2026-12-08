@@ -45,7 +45,8 @@
   const stage = document.getElementById("crt-stage"), bar = document.getElementById("censor");
   const front = document.getElementById("face-front");
   if (stage && bar && front) {
-    const IW = 360, IH = 270, EYE = { x: 288, y: 78, w: 26, h: 12 };
+    // eye band in the 360x270 statue bitmap: both eyes sit on her y≈63 line, the face spans x 265-303
+    const IW = 360, IH = 270, EYE = { x: 258, y: 57, w: 50, h: 13 };
     let box = null, on = false;
     function layout() {
       const r = stage.getBoundingClientRect(), k = Math.max(r.width / IW, r.height / IH);
