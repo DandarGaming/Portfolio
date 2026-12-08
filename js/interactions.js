@@ -45,8 +45,9 @@
   const stage = document.getElementById("crt-stage"), bar = document.getElementById("censor");
   const front = document.getElementById("face-front");
   if (stage && bar && front) {
-    // eye band in the 360x270 statue bitmap: both eyes sit on her y≈63 line, the face spans x 265-303
-    const IW = 360, IH = 270, EYE = { x: 258, y: 57, w: 50, h: 13 };
+    // eye band in the 360x270 statue bitmap: both eyes sit on her y≈63 line, the face spans x 265-303,
+    // so the strip starts just under the brow and carries the "[Look away]" label below the eye line
+    const IW = 360, IH = 270, EYE = { x: 258, y: 62, w: 50, h: 13 };
     let box = null, on = false;
     function layout() {
       const r = stage.getBoundingClientRect(), k = Math.max(r.width / IW, r.height / IH);
@@ -56,7 +57,9 @@
       const opY = op.length === 2 && !isNaN(parseFloat(op[1])) ? parseFloat(op[1]) / 100 : .30;
       const ox = (r.width - IW * k) * opX, oy = (r.height - IH * k) * opY;
       box = { l: r.left + ox + EYE.x * k, t: r.top + oy + EYE.y * k, w: EYE.w * k, h: EYE.h * k };
-      bar.style.cssText = "left:" + (box.l - r.left) + "px;top:" + (box.t - r.top) + "px;width:" + box.w + "px;height:" + box.h + "px";
+      // the label scales with the strip: as large as its width allows, never taller than half the bar
+      const fs = Math.min(box.h * .5, box.w * .115);
+      bar.style.cssText = "left:" + (box.l - r.left) + "px;top:" + (box.t - r.top) + "px;width:" + box.w + "px;height:" + box.h + "px;font-size:" + fs.toFixed(1) + "px";
     }
     function test(x, y) {
       if (!box) return; const p = 8;

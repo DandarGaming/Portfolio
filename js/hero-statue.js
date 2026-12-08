@@ -8,17 +8,18 @@
   const img = new Image();
   const tint = (col) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     x.fillStyle = col; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "destination-in"; x.drawImage(img, 0, 0); return c; };
-  let red, ink, burst = 0, nextGlitch = 2800, lastScroll = scrollY, energy = 0, visible = true, last = 0;
+  let red, ink, burst = 0, nextGlitch = 2800, lastScroll = scrollY, energy = 0, visible = true, last = 0, glitchOn = true;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   function paint(cv, mirror, main, ghostA, ghostB, power) {
     const x = cv.getContext("2d"); x.clearRect(0, 0, W, H);
     x.imageSmoothingEnabled = false;
     x.save(); if (mirror) { x.translate(W, 0); x.scale(-1, 1); }
-    // chromatic ghosts
+    // chromatic ghosts (they collapse to 0 when the glitch is off, leaving a plain paper statue)
     const sh = Math.round(power * 5);
     x.globalAlpha = .75; x.drawImage(ghostA, -sh, 0); x.drawImage(ghostB, sh, 0); x.globalAlpha = 1;
     x.drawImage(main, 0, 0);
+    if (power <= 0) { x.restore(); return; }               // glitch off: leave the clean frame alone
     // glitch: horizontal slices torn sideways, some inverted
     const n = Math.floor(power * 9) + (Math.random() < .25 ? 1 : 0);
     for (let i = 0; i < n; i++) {
@@ -37,7 +38,7 @@
     if (!visible || document.hidden || !img.complete) return;
     const sy = scrollY, d = Math.abs(sy - lastScroll); lastScroll = sy;
     energy = Math.min(1, energy * .9 + d / 120);
-    if (RM) return;
+    if (RM || !glitchOn) return;
     if (now - last < 66) return; last = now;                  // ~15fps, so the glitch stutters
     // one short tear every few seconds instead of constant noise
     if (burst <= 0 && now > nextGlitch) { burst = 2 + Math.floor(rnd(0, 2)); nextGlitch = now + 3400 + rnd(0, 3000); }
@@ -57,6 +58,15 @@
     }
     x.putImageData(id, 0, 0); return c;
   }
+  // the toggle in the hero's top-right corner freezes the tears (a clean frame is repainted at once)
+  const toggle = document.getElementById("glitch-toggle"), toggleLabel = document.getElementById("glitch-label");
+  if (toggle) toggle.addEventListener("click", () => {
+    glitchOn = !glitchOn;
+    toggle.setAttribute("aria-pressed", glitchOn);
+    if (toggleLabel) toggleLabel.textContent = glitchOn ? "Glitch : on" : "Glitch : off";
+    if (!glitchOn) { burst = 0; last = 0; if (ink) paint(front, false, ink, red, red, 0); }
+  });
+
   img.onload = () => {
     ink = dissolve(tint(PAPER)); red = dissolve(tint(RED));
     paint(front, false, ink, red, red, .1);
