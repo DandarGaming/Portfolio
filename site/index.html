@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel Sukhanov</title>
+<meta name="description" content="Portfolio of Daniel Sukhanov, Immersive Software Engineering student at the University of Limerick: selected projects, work and events.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141212'/%3E%3Cpath d='M16 4l2.8 8.2L27 15l-8.2 2.8L16 26l-2.8-8.2L5 15l8.2-2.8z' fill='%23e5322d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=JetBrains+Mono:wght@400;700&family=VT323&family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <a class="sp" id="sp" target="_blank" rel="noopener" aria-live="polite">
+        <canvas class="sp-art" id="sp-art" width="36" height="36" aria-hidden="true"></canvas>
+        <span class="sp-body">
+          <span class="sp-label mono"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sp-label">Spotify</span></span>
+          <span class="sp-title" id="sp-title">Not listening right now</span>
+          <span class="sp-artist" id="sp-artist">—</span>
+          <span class="sp-bar" aria-hidden="true"><i id="sp-progress"></i></span>
+          <span class="sp-times mono"><span id="sp-elapsed">0:00</span><span id="sp-duration">0:00</span></span>
+        </span>
+      </a>
+      <div class="barcode" aria-hidden="true"><svg id="barcode" width="110" height="34"></svg><span class="mono">2007—2030</span></div>
+      <div class="mono hide-sm" style="text-align:right">LOC : IRELAND<br>BUILD : ASCII / DITHER</div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="mono tip">PORTFOLIO · 2026</span>
+        <h1 class="name"><span>Daniel</span><span>Sukhanov</span></h1>
+        <p class="motto"><span class="censored" tabindex="0"><span class="censor-text">quiet systems, loud edges</span><span class="motto-censor" aria-hidden="true"></span><span class="motto-strike" aria-hidden="true"></span></span></p>
+        <p class="concept mono">Immersive Software Engineering · Creator of Mizo AI</p>
+        <p class="intro">First-year ISE student at the University of Limerick. I like finding out how things work under the hood, from LSTM models running in the browser to dithering pipelines written in C.</p>
+        <div><button class="cv-btn" type="button" data-cv><span class="cv-ico" aria-hidden="true">&darr;</span><span class="cv-label">Download CV</span><span class="cv-ext" aria-hidden="true">(PDF)</span></button><span class="cv-note" data-cv-note role="status"></span></div>
+        <span class="xxx" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="crt">
+        <div class="crt-stage" id="crt-stage" role="img" aria-label="Dithered, glitching stone angel statue reaching out a hand.">
+          <canvas class="ash-bg" id="ash-bg" aria-hidden="true"></canvas>
+          <div class="rot" id="rot"><canvas id="face-front" width="360" height="270"></canvas></div>
+          <div class="censor" id="censor" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<canvas class="band" data-from="#141212" data-to="#e5322d" aria-hidden="true"></canvas>
+
+<!-- ============ SUMMARY ============ -->
+<section class="plate-red summary" id="about">
+  <div class="wrap">
+    <div class="corner-notes mono">
+      <span>LAYER_01 : C / ASSEMBLY<br>LAYER_02 : PYTHON / JAVA<br>LAYER_03 : THE WEB</span>
+      <span class="xxx" style="justify-content:center" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>&gt;&gt;&gt; RESIDENCY.REQUEST<br>&gt;&gt;&gt; STATUS: OPEN</span>
+    </div>
+    <h2><span class="star" aria-hidden="true"></span>Under the hood<span class="star" aria-hidden="true"></span></h2>
+    <p class="lede">First-year Immersive Software Engineering student at UL with a genuine interest in how things work under the hood and in learning new tech stacks. Comfortable working in Python, Java and C across collaborative studio sprints. Excited to join an engineering team for my upcoming residency and contribute to real-world projects.</p>
+    <div class="facts mono"><span>BSC/MSC ISE · UL</span><span>QQI L5 · 374/390</span><span>19 PUBLIC REPOS</span></div>
+  </div>
+  <div class="summary-ht" aria-hidden="true"></div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="plate-red work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 class="big-wide">W0RK</h2>
+      <span class="mono">&gt; INJECT.PROJECTS()<br>SELECTED : 03</span>
+    </div>
+    <span class="mono" style="background:var(--ink);color:var(--red);padding:4px 8px;justify-self:start;margin-top:-36px">PINNED ON GITHUB</span>
+
+    <article class="project">
+      <div class="visual">
+        <canvas id="mizo-canvas" width="200" height="150" aria-label="Dithered illustration of hand keypoints"></canvas>
+        <span class="label tl mono" id="mizo-label">SCANNING 00 / 21 KEYPOINTS</span>
+        <span class="label br mono">ILLUSTRATION</span>
+      </div>
+      <div>
+        <h3>Mizo</h3>
+        <p class="kicker">Real-time Irish Sign Language recognition</p>
+        <ul>
+          <li>An AI gesture recognition system: MediaPipe extracts hand keypoints and a TensorFlow LSTM model classifies Irish Sign Language gestures in real time.</li>
+          <li>Runs from a webcam and deploys to the browser with TensorFlow.js, so predictions happen client-side with no backend.</li>
+        </ul>
+        <div class="stack mono"><span>Python</span><span>TensorFlow</span><span>LSTM</span><span>MediaPipe</span><span>OpenCV</span><span>TF.js</span></div>
+        <a class="repo-link" href="https://github.com/DandarGaming/Mizo" target="_blank" rel="noopener">github.com/DandarGaming/Mizo ↗</a>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="visual">
+        <canvas id="lab-canvas" width="240" height="180" aria-label="Live dithering preview"></canvas>
+        <span class="label tl mono" id="lab-label">FLOYD–STEINBERG</span>
+        <span class="label br mono">LIVE · TRY IT</span>
+      </div>
+      <div>
+        <h3>Sleer</h3>
+        <p class="kicker">Image dithering desktop app</p>
+        <ul>
+          <li>A high-performance desktop image tool in C with several dithering algorithms, palette quantisation and real-time rendering.</li>
+          <li>Multithreaded processing pipeline with optimised previews and a modular C architecture.</li>
+        </ul>
+        <div class="stack mono"><span>C</span><span>SDL3</span><span>Image processing</span><span>Threads</span></div>
+        <div class="lab" id="lab">
+          <span class="mono">&gt; A small port of the idea, running in this page:</span>
+          <div class="lab-row" role="group" aria-label="Algorithm">
+            <button type="button" id="alg-fs" data-alg="fs" aria-pressed="true">Floyd–Steinberg</button>
+            <button type="button" id="alg-atk" data-alg="atk" aria-pressed="false">Atkinson</button>
+            <button type="button" id="alg-b4" data-alg="b4" aria-pressed="false">Bayer 4×4</button>
+            <button type="button" id="alg-b8" data-alg="b8" aria-pressed="false">Bayer 8×8</button>
+            <button type="button" id="alg-th" data-alg="th" aria-pressed="false">Threshold</button>
+          </div>
+          <div class="lab-row" role="group" aria-label="Palette">
+            <button type="button" id="pal-mono" data-pal="mono" aria-pressed="true">Black / Paper</button>
+            <button type="button" id="pal-red" data-pal="red" aria-pressed="false">Black / Red</button>
+            <button type="button" id="pal-3" data-pal="tri" aria-pressed="false">3-tone</button>
+            <label class="file" for="lab-file">Load your image</label>
+            <input type="file" id="lab-file" accept="image/*">
+          </div>
+          <div class="lab-row" role="group" aria-label="Pixel size">
+            <button type="button" id="px-2" data-px="2" aria-pressed="false">Pixel 2×</button>
+            <button type="button" id="px-3" data-px="3" aria-pressed="true">Pixel 3×</button>
+            <button type="button" id="px-4" data-px="4" aria-pressed="false">Pixel 4×</button>
+          </div>
+          <div class="slider mono"><label for="lab-contrast">Contrast</label><input type="range" id="lab-contrast" min="0.5" max="2" step="0.05" value="1.1"></div>
+        </div>
+        <p style="margin:14px 0 0"><a class="repo-link" href="https://github.com/DandarGaming/SLEER" target="_blank" rel="noopener">github.com/DandarGaming/SLEER ↗</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="visual">
+        <canvas id="sar-canvas" width="200" height="150" aria-label="Dithered illustration of a radar scene: a scan finds four small boats, two large ships and one radar ghost"></canvas>
+        <div class="sar-tags" id="sar-tags" aria-hidden="true"></div>
+        <span class="label tl mono" id="sar-label">SMALL 00 · LARGE 00</span>
+        <span class="label tr mono">SENTINEL-1 · VV</span>
+        <span class="sar-legend mono" aria-hidden="true"><span><i style="background:var(--red)"></i>Small boat</span><span><i style="background:var(--paper)"></i>Large ship</span></span>
+        <span class="label br mono">ILLUSTRATION</span>
+      </div>
+      <div>
+        <h3>NarcoPolo</h3>
+        <p class="kicker">Finding small boats in satellite radar</p>
+        <ul>
+          <li>Team entry to the 12th CASSINI Hackathon (Dublin, Nov 2026): a tool that tells Ireland's patrol ships where to check for offshore drug drop-offs this week, using only open satellite data and scoring places, never people.</li>
+          <li>I owned the detect-and-match module: a CFAR detector that picks out small boats, only a few pixels wide, in Sentinel-1 radar, with VV/VH polarisation agreement, size classes and a rule that rejects azimuth "ghosts".</li>
+          <li>Added a censored background ring so a bright ship no longer hides boats near it (recall within 50–150 m went from 0.00 to 0.9 or better), and moved the pipeline onto the real Sentinel-1 and Global Fishing Watch formats.</li>
+          <li>Turned AIS data into cargo-ship slowdown events and unmatched radar detections into "dark boat" events, each change shipped with its own tests.</li>
+        </ul>
+        <div class="stack mono"><span>Python</span><span>NumPy</span><span>SciPy</span><span>Sentinel-1 SAR</span><span>AIS / GFW</span><span>pytest</span></div>
+        <a class="repo-link" href="https://github.com/LiamLiamFitzgerald/NarcoPolo" target="_blank" rel="noopener">github.com/LiamLiamFitzgerald/NarcoPolo ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<canvas class="band" data-from="#e5322d" data-to="#141212" aria-hidden="true"></canvas>
+
+<!-- ============ ARCHIVE ============ -->
+<section class="plate-black archive" id="archive">
+  <div class="wrap">
+    <div class="sec-title"><h2>The archive</h2><span class="mono">github.com/DandarGaming · DEC 2026</span></div>
+    <div class="stats">
+      <div><b>19</b><span class="mono">Public repos</span></div>
+      <div><b>15</b><span class="mono">Followers</span></div>
+      <div><b>13</b><span class="mono">Languages &amp; tools</span></div>
+      <div><b>04</b><span class="mono">Achievements</span></div>
+    </div>
+    <div class="repos">
+      <table>
+        <thead><tr><th>Repository</th><th>About</th><th>Lang</th><th>Updated</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/DandarGaming/cs4421-astro-blog" target="_blank" rel="noopener">cs4421-astro-blog</a></td><td class="desc">Course blog for CS4421, built with Astro.</td><td class="lang">Astro</td><td class="date">2026-12</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/Maths-Notebook-for-ComputerScience" target="_blank" rel="noopener">Maths-Notebook-for-CS</a></td><td class="desc">Jupyter notes on <em>Mathematics for Computer Science</em> by Lehman, Leighton &amp; Meyer.</td><td class="lang">Jupyter</td><td class="date">2026-11</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/webflyx" target="_blank" rel="noopener">webflyx</a></td><td class="desc">Web project.</td><td class="lang">—</td><td class="date">2026-11</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/RoboCode" target="_blank" rel="noopener">RoboCode</a></td><td class="desc">A simple Robocode bot in Java.</td><td class="lang">Java</td><td class="date">2026-11</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/SLEER" target="_blank" rel="noopener">SLEER</a></td><td class="desc">Dither application for dithering images and editing their look.</td><td class="lang">C</td><td class="date">2026-11</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/computer-info" target="_blank" rel="noopener">computer-info</a></td><td class="desc">Java utility. ★ 2</td><td class="lang">Java</td><td class="date">2026-10</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/LMS" target="_blank" rel="noopener">LMS</a></td><td class="desc">LMS project in Java (MIT).</td><td class="lang">Java</td><td class="date">2026-04</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/Mizo" target="_blank" rel="noopener">Mizo</a></td><td class="desc">Irish Sign Language real-time recognition LSTM model.</td><td class="lang">Jupyter</td><td class="date">2026-03</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/PortlaoiseAFC" target="_blank" rel="noopener">PortlaoiseAFC</a></td><td class="desc">Website for Portlaoise AFC.</td><td class="lang">HTML</td><td class="date">2025-12</td></tr>
+          <tr><td><a href="https://github.com/DandarGaming/String_Methods" target="_blank" rel="noopener">String_Methods</a></td><td class="desc">Java string method exercises.</td><td class="lang">Java</td><td class="date">2025-11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="color:var(--muted);margin:0">+ contributions to ISEstudy and ise-quiz-drill, open-source study tools for UL ISE students</p>
+  </div>
+</section>
+
+<section class="upto" id="upto">
+  <div class="wrap">
+    <div class="sec-title" data-reveal><h2>What I've been up to</h2><span class="mono">&gt; EVENTS.LOG()</span></div>
+
+    <article class="post split flip" data-reveal>
+      <figure class="shot"><img src="assets/whopathon.jpg" width="1100" height="418" loading="lazy" alt="A crowd of students cheering and waving in a classroom at the Whopathon, with a sweatshirt in the foreground reading Building cool sh*t with my friends (whop.com)"></figure>
+      <div class="post-body">
+        <span class="tag mono">&gt; WHOPATHON</span>
+        <h3>Whopathon</h3>
+        <p class="cap">Participated in the Whopathon and talked with John Hill about his industry insights and suggestions</p>
+      </div>
+    </article>
+
+    <article class="post split" data-reveal>
+      <figure class="shot"><img src="assets/narcopolo.jpg" width="480" height="360" loading="lazy" alt="Seven teammates with their arms around each other on a city street at night"></figure>
+      <div class="post-body">
+        <span class="tag mono">&gt; CASSINI SPACE HACKATHON</span>
+        <h3 style="margin:6px 0 12px">NarcoPolo</h3>
+        <p class="cap">Participated in the Cassini Space Hackathon by helping to build NarcoPolo, a Dark ship detector to prevent drug smuggling and illegal fishing.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<canvas class="band" data-from="#141212" data-to="#e5322d" aria-hidden="true"></canvas>
+
+<!-- ============ EDUCATION ============ -->
+<section class="plate-red edu" id="education">
+  <div class="wrap">
+    <div class="sec-title"><h2>Education</h2><span class="mono">&gt; MEMORY.LOAD()</span></div>
+    <div class="edu-grid">
+      <div class="entry">
+        <span class="when">09/2026 — 10/2030 · LIMERICK, IRELAND</span>
+        <div class="ise" id="ise" role="img" aria-label="ISE: Immersive Software Engineering"><span class="ise-letters"><span class="br o" aria-hidden="true">[</span><span class="l" data-c="I" aria-hidden="true"></span><span class="l" data-c="S" aria-hidden="true"></span><span class="l" data-c="E" aria-hidden="true"></span><span class="br c" aria-hidden="true">]</span></span><span class="ise-words"><span class="w" data-t="Immersive" aria-hidden="true"></span><span class="w" data-t="Software" aria-hidden="true"></span><span class="w" data-t="Engineering" aria-hidden="true"></span></span></div>
+        <h3>BSc/MSc Immersive Software Engineering</h3>
+        <span class="where">University of Limerick</span>
+        <p style="margin:10px 0 0;max-width:46ch">A studio-based integrated master's: collaborative sprints, challenge-based learning and industry residencies alongside the core computing modules.</p>
+      </div>
+      <div class="entry">
+        <span class="when">09/2025 — 06/2026 · PORTLAOISE</span>
+        <h3>QQI Level 5 Software Development</h3>
+        <span class="where">Portlaoise Institute</span>
+        <div class="score"><b id="qqi-num">374</b><span class="mono">/ 390 QQI points</span><span class="mono" id="qqi-pct">95.9%</span></div>
+        <div class="meter" aria-hidden="true"><i id="qqi-bar" style="width:95.9%"></i></div>
+        <ul class="modules">
+          <li><span>Fundamentals of Object Oriented Programming</span><span class="d">Distinction</span></li>
+          <li><span>Software Architecture</span><span class="d">Distinction</span></li>
+          <li><span>Programming &amp; Design Principles</span><span class="d">Distinction</span></li>
+          <li><span>Maths for Information Technology</span><span class="d">Distinction</span></li>
+          <li><span>Web Authoring</span><span class="d">Distinction</span></li>
+          <li><span>Teamworking</span><span class="d">Distinction</span></li>
+          <li><span>Work Experience</span><span class="d">Distinction</span></li>
+          <li><span>Database Methods</span><span class="m">Merit</span></li>
+          <li><span>Spreadsheet Methods</span><span class="m">Merit</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<canvas class="band" data-from="#e5322d" data-to="#141212" aria-hidden="true"></canvas>
+
+<!-- ============ SKILLS ============ -->
+<section class="plate-black skills" id="skills">
+  <div class="wrap">
+    <div class="sec-title"><h2>Toolkit</h2><span class="mono">LOOP : ACTIVE</span></div>
+    <div class="skill-cols">
+      <div><h4 class="mono">Languages</h4><div class="words"><span>Java</span><span>Python</span><span>C</span><span>JavaScript</span><span>Assembly</span><span>HTML</span><span>CSS</span><span>Markdown</span></div></div>
+      <div><h4 class="mono">Frameworks &amp; tools</h4><div class="words"><span>TensorFlow</span><span>OpenCV</span><span>MediaPipe</span><span>Astro</span><span>SDL3</span><span>Git</span><span>Jupyter</span><span>Linux</span></div></div>
+      <div><h4 class="mono">Off the keyboard</h4><div class="words"><span>Racing</span><span>Cycling</span><span>Gaming</span><span>Programming</span></div></div>
+    </div>
+  </div>
+</section>
+
+<canvas class="band" data-from="#141212" data-to="#e5322d" aria-hidden="true"></canvas>
+
+<!-- ============ CONTACT ============ -->
+<footer class="plate-red contact" id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <h2>Let’s build<br><em>something loud</em></h2>
+      <p class="sub">Open to residency roles</p>
+    </div>
+    <div class="links">
+      <button class="cv-btn" type="button" data-cv><span class="mono">Download CV</span><strong>PDF &darr;</strong></button>
+      <button type="button" id="copy-email"><span class="mono">Email · click to copy</span><strong id="email-text">danielsukhanov2007@gmail.com</strong></button>
+      <a href="https://github.com/DandarGaming" target="_blank" rel="noopener"><span class="mono">GitHub ↗</span><strong>DandarGaming</strong></a>
+      <a href="https://www.linkedin.com/in/daniel-sukhanov/" target="_blank" rel="noopener"><span class="mono">LinkedIn ↗</span><strong>in/daniel-sukhanov</strong></a>
+    </div>
+    <div class="foot mono">
+      <span>Designed by<br>Daniel Sukhanov</span>
+      <span class="star" aria-hidden="true"></span>
+      <span style="text-align:center">Under the hood<br>[2026]</span>
+      <span class="star" aria-hidden="true"></span>
+      <span style="text-align:right">Limerick<br>Ireland</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/visuals.js"></script>
+
+<script src="js/hero-statue.js"></script>
+
+<script src="js/interactions.js"></script>
+
+<script src="js/ash-cloud.js"></script>
+
+<script src="js/reveal.js"></script>
+
+<script src="js/title-censor.js"></script>
+</body></html>
