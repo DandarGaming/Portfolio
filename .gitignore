@@ -1,6 +1,9 @@
 # Local legacy single-file drafts (kept out of the repo)
 _legacy/
 
+# Coursework notebooks (kept out of the published site)
+*.ipynb
+
 # OS cruft
 .DS_Store
 Thumbs.db
