@@ -30,6 +30,17 @@ export default [
     }
   },
   {
+    // Build and validation scripts (Node, ES modules).
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: {
+        ...globals.node
+      }
+    }
+  },
+  {
     // Generated / third-party folders.
     ignores: ["node_modules/**"]
   }
