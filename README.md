@@ -2,7 +2,7 @@
 
 **Current live site:** <https://dandargaming.github.io/Portfolio/>
 
-**Custom domain:** <https://danielsukhanov.me/> (see [Deployment](#deployment) to connect it)
+**Custom domain:** <https://danielsukhanov.me/>
 
 A static, dependency-free portfolio for Daniel Sukhanov, Immersive Software Engineering student at the University of Limerick. Plain HTML, CSS and JavaScript — no build step, no framework, no bundler. The visual language is a baroque poster: charcoal and crimson, bone line-work, CRT scanning, and 1-bit ordered dithering rendered live on `<canvas>`.
 
@@ -58,29 +58,13 @@ Opening `index.html` directly from disk is fine for layout, but the CV button lo
 
 ## Deployment
 
-GitHub Pages publishes this repository from **Settings → Pages → Source: Deploy from a branch**, branch `main`, folder `/ (root)`. Every push to `main` updates the site. No build step or GitHub Actions workflow is required.
+GitHub Pages publishes this repository from **Settings → Pages → Source: Deploy from a branch**, branch `main`, folder `/ (root)`. Every push to `main` updates the site. There is no build step. A GitHub Actions workflow (`.github/workflows/lint.yml`) runs ESLint on every push and pull request.
 
-To connect `danielsukhanov.me`:
-
-1. Verify the domain in your GitHub profile settings under **Pages**. Add the DNS TXT record GitHub provides to your DNS provider and keep it there to maintain verification.
-2. In this repository, open **Settings → Pages**, enter `danielsukhanov.me` under **Custom domain**, and save. For branch-based publishing, GitHub stores this domain in a `CNAME` file at the repository root.
-3. In Cloudflare DNS, point the apex domain to GitHub Pages with these `A` records:
-
-   | Type | Name | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | CNAME | `www` | `dandargaming.github.io` |
-
-   Replace any conflicting old website records for `@` or `www`; leave unrelated records such as MX and mail TXT records unchanged. Start with the Cloudflare proxy disabled (**DNS only**) for these records.
-4. Once GitHub Pages verifies the domain and HTTPS is available, enable **Enforce HTTPS** in **Settings → Pages**. You can then optionally enable Cloudflare's proxy and set SSL/TLS mode to **Full (strict)**.
-
-DNS and HTTPS changes may take up to 24 hours to take effect. GitHub's [custom domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) has further details.
+The custom domain `danielsukhanov.me` is stored in the `CNAME` file at the repository root. DNS setup is managed outside this repository. See GitHub's [custom domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) for general guidance.
 
 ## Editing
 
+- **Lint** — run `npm install` once, then `npm run lint` (ESLint, config in `eslint.config.mjs`).
 - **Copy and structure** — `index.html`.
 - **Colours, fonts, spacing** — the tokens in `:root` at the top of `css/main.css`.
 - **CV** — replace the PDF in `assets/`, then update `CV_URL` and `CV_NAME` in `js/interactions.js`.
