@@ -5,7 +5,7 @@
 - Do not add a co-author line to commits. No `Co-Authored-By:` trailer.
 - Do not add AI attribution or "Generated with" footers to commit messages.
 - Write commit messages as the repo owner would write them.
-- Do not push unless the user asks to push or deploy.
+- Do not push commits unless the repo owner or the person prompting you tells you to push or deploy.
 
 ## Project layout
 
