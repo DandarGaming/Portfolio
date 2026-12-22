@@ -4,6 +4,9 @@ _legacy/
 # Coursework notebooks (kept out of the published site)
 *.ipynb
 
+# Node dependencies (ESLint runs in CI)
+node_modules/
+
 # OS cruft
 .DS_Store
 Thumbs.db

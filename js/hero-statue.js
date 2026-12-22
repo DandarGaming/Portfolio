@@ -1,7 +1,7 @@
 /* Hero statue: still image with the occasional glitch tear. */
 (() => {
   const SRC = "assets/statue.png";
-  const stage = document.getElementById("crt-stage"), rot = document.getElementById("rot");
+  const stage = document.getElementById("crt-stage");
   const front = document.getElementById("face-front");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const W = 360, H = 270, PAPER = "#ece6df", RED = "#e5322d";
