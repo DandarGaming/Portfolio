@@ -4,7 +4,7 @@
   const stage = document.getElementById("crt-stage");
   const front = document.getElementById("face-front");
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const W = 360, H = 270, PAPER = "#ece6df", RED = "#e5322d";
+  const W = 360, H = 270, PAPER = "#ece6df", RED = "#e93c36";
   const img = new Image();
   const tint = (col) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     x.fillStyle = col; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "destination-in"; x.drawImage(img, 0, 0); return c; };

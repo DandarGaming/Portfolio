@@ -3,10 +3,11 @@
 :root {
   --ink: #141212;        /* poster black */
   --ink-2: #221e1e;      /* raised black */
-  --red: #e5322d;        /* paper red */
+  --red: #e93c36;        /* paper red */
+  --red-bright: #f05a52; /* red text on raised black */
   --red-deep: #b8231f;   /* red shadow */
   --paper: #ece6df;      /* off-white for the dither highlights */
-  --muted: #8d8380;      /* grey notes on black */
+  --muted: #928885;      /* grey notes on black */
   --f-black: "UnifrakturCook", "Old English Text MT", "Times New Roman", serif;
   --f-display: "Bodoni Moda", "Didot", Georgia, "Times New Roman", serif;
   --f-grot: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -74,7 +75,7 @@ header[id], section[id] { scroll-margin-top: 68px; }
 /* the cover is shown as the artist published it: no dither, no palette */
 .sp-art { width: 72px; height: 72px; display: block; background: var(--ink); }
 .sp-body { display: grid; gap: 3px; min-width: 0; }
-.sp-label { color: var(--red); display: flex; gap: 8px; align-items: center; }
+.sp-label { color: var(--red-bright); display: flex; gap: 8px; align-items: center; }
 .sp-title { font-weight: 700; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sp-artist { color: var(--muted); font-size: 12.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sp-bar { height: 6px; margin-top: 4px; position: relative; background: repeating-linear-gradient(90deg, #4a4242 0 2px, transparent 2px 4px); }
@@ -443,7 +444,7 @@ body { overflow-x: hidden; }
 /* ---------- SKILLS ---------- */
 .skills .wrap { padding-block: 40px 130px; display: grid; gap: 40px; }
 .skill-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.skill-cols h4 { margin: 0 0 12px; color: var(--red); }
+.skill-cols h3 { margin: 0 0 12px; color: var(--red); }
 .words { display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--f-grot); font-stretch: 72%; font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); text-transform: uppercase; line-height: 1.05; }
 .words span:nth-child(odd) { color: var(--paper); }
 .words span:nth-child(even) { color: var(--red); }

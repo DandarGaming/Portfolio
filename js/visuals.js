@@ -2,7 +2,7 @@
 (() => {
   const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
-  const INK = hex("#141212"), RED = hex("#e5322d"), PAPER = hex("#ece6df"), GREY = hex("#6f6866");
+  const INK = hex("#141212"), RED = hex("#e93c36"), PAPER = hex("#ece6df"), GREY = hex("#6f6866");
 
   // Bayer matrices, normalised to (0,1)
   function bayer(n) {
