@@ -40,7 +40,9 @@ const REQUIRED = [
   "favicon-48x48.png",
   "favicon-96x96.png",
   "favicon-192x192.png",
-  "apple-touch-icon.png"
+  "favicon-512.png",
+  "apple-touch-icon.png",
+  "site.webmanifest"
 ];
 
 for (const rel of REQUIRED) {
@@ -51,6 +53,25 @@ for (const rel of REQUIRED) {
 const cname = readText("CNAME").trim();
 if (cname && cname !== "danielsukhanov.me") {
   fail(`CNAME must be danielsukhanov.me, got: ${cname}`);
+}
+
+// Web app manifest must be valid JSON with the required icon sizes.
+const manifestRaw = readText("site.webmanifest");
+if (manifestRaw) {
+  try {
+    const manifest = JSON.parse(manifestRaw);
+    if (manifest.name !== "Daniel Sukhanov") fail("site.webmanifest name must be Daniel Sukhanov");
+    const sizes = new Set((manifest.icons || []).map((i) => i.sizes));
+    for (const size of ["192x192", "512x512"]) {
+      if (!sizes.has(size)) fail(`site.webmanifest is missing a ${size} icon`);
+    }
+    for (const icon of manifest.icons || []) {
+      const src = String(icon.src || "/").replace(/^\/+/, "");
+      if (!existsSync(join(ROOT, src))) fail(`site.webmanifest icon is missing: ${icon.src}`);
+    }
+  } catch (e) {
+    fail("site.webmanifest is not valid JSON: " + e.message);
+  }
 }
 
 // robots.txt must point at the sitemap.
@@ -67,8 +88,29 @@ if (sitemap) {
   if (!sitemap.includes("</urlset>")) fail("sitemap.xml is not closed");
 }
 
-// Local href/src references in index.html must exist on disk.
+// robots.txt must not block favicon or manifest files.
+if (robots && /^Disallow:\s*\/(favicon|apple-touch-icon|site\.webmanifest)/im.test(robots)) {
+  fail("robots.txt blocks a favicon or manifest file");
+}
+
+// index.html must declare the favicon tags and the manifest.
 const html = readText("index.html");
+if (html) {
+  const requiredLinkRe = [
+    [/<link\s+rel="icon"\s+href="favicon\.ico"/i, "favicon.ico icon link"],
+    [/<link\s+rel="icon"\s+href="favicon\.svg"\s+type="image\/svg\+xml"/i, "SVG icon link"],
+    [/<link\s+rel="apple-touch-icon"\s+href="apple-touch-icon\.png"\s+sizes="180x180"/i, "apple-touch-icon link"],
+    [/<link\s+rel="manifest"\s+href="site\.webmanifest"/i, "web app manifest link"],
+    [/<meta\s+name="theme-color"/i, "theme-color meta"],
+    [/<meta\s+property="og:title"/i, "og:title meta"],
+    [/<link\s+rel="canonical"\s+href="https:\/\/danielsukhanov\.me\/"/i, "canonical link"]
+  ];
+  for (const [re, label] of requiredLinkRe) {
+    if (!re.test(html)) fail(`index.html is missing the ${label}`);
+  }
+}
+
+// Local href/src references in index.html must exist on disk.
 const refs = new Set();
 const attrRe = /\b(href|src|poster|srcset)\s*=\s*["']([^"']+)["']/gi;
 let m;

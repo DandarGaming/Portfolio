@@ -1,0 +1,24 @@
+{
+  "name": "Daniel Sukhanov",
+  "short_name": "Daniel Sukhanov",
+  "description": "Portfolio of Daniel Sukhanov, Immersive Software Engineering student at the University of Limerick.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#141212",
+  "theme_color": "#141212",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
