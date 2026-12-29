@@ -4,7 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname);
 const PORT = Number(process.argv[2] || process.env.PORT || 8000);
 
 const TYPES = {
@@ -23,20 +23,31 @@ const TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent(req.url.split("?")[0]);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url.split("?")[0]);
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }).end("Bad request");
+    return;
+  }
+  if (urlPath.includes("\0")) {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }).end("Bad request");
+    return;
+  }
   let relative = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   if (relative.endsWith("/")) relative += "index.html"; // directory URLs
-  const filePath = path.join(ROOT, relative);
+  const filePath = path.resolve(ROOT, relative);
 
   // Keep requests inside the project directory.
-  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
-    res.writeHead(403).end("Forbidden");
+  const relToRoot = path.relative(ROOT, filePath);
+  if (relToRoot.startsWith("..") || path.isAbsolute(relToRoot) || filePath === ROOT) {
+    res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" }).end("Forbidden");
     return;
   }
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found: " + urlPath);
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
       return;
     }
     res.writeHead(200, {
