@@ -2,20 +2,20 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+This is a static portfolio site served from the `main` branch at
+<https://danielsukhanov.me/>. Only the current content of the `main` branch is
+supported.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you find a security problem, please report it privately. Do not open a
+public issue.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- Email: <danielsukhanov2007@gmail.com>
+- Or use GitHub's private reporting: **Security → Report a vulnerability** on
+  this repository.
+
+Please include what the problem is, where it is, and how to reproduce it.
+
+I aim to reply within 7 days. If the report is accepted, I will fix it and tell
+you when the fix is live. If it is declined, I will explain why.
