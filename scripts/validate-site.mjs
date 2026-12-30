@@ -84,7 +84,16 @@ if (robots && !/Sitemap:\s*https:\/\/danielsukhanov\.me\/sitemap\.xml/i.test(rob
 const sitemap = readText("sitemap.xml");
 if (sitemap) {
   if (!sitemap.includes("<urlset")) fail("sitemap.xml has no <urlset> element");
-  if (!sitemap.includes("https://danielsukhanov.me/")) fail("sitemap.xml does not list https://danielsukhanov.me/");
+  const locMatches = [...sitemap.matchAll(/<loc>\s*([^<\s][^<]*)\s*<\/loc>/gi)];
+  const hasHomeUrl = locMatches.some((m) => {
+    try {
+      const u = new URL(m[1].trim());
+      return u.origin === "https://danielsukhanov.me" && (u.pathname === "/" || u.pathname === "");
+    } catch {
+      return false;
+    }
+  });
+  if (!hasHomeUrl) fail("sitemap.xml does not list https://danielsukhanov.me/");
   if (!sitemap.includes("</urlset>")) fail("sitemap.xml is not closed");
 }
 
